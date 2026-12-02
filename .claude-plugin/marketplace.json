@@ -1,0 +1,5 @@
+{
+  "name": "usage-band",
+  "owner": { "name": "csvega" },
+  "plugins": [{ "name": "usage-band", "source": "./" }]
+}
