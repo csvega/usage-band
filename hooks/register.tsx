@@ -11,7 +11,8 @@ export const bar = (pct: number) => {
   return '█'.repeat(n) + '░'.repeat(WIDTH - n)
 }
 
-const color = (pct: number) => (pct >= 90 ? 'red' : pct >= 70 ? 'yellow' : 'green')
+const color = (pct: number) =>
+  pct >= 90 ? 'red' : pct >= 70 ? '#FFA500' : pct >= 50 ? 'yellow' : 'green'
 
 const resetLabel = (iso?: string) => {
   if (!iso) return ''
