@@ -4,7 +4,7 @@ import type { Register } from 'claude-code'
 import type { Limit } from '../types'
 
 const limits = atom({ plugin: 'usage-band', key: 'limits' } as const, [] as Limit[])
-const WIDTH = 20
+const WIDTH = 10
 
 export const bar = (pct: number) => {
   const n = Math.max(0, Math.min(WIDTH, Math.round((pct / 100) * WIDTH)))
@@ -18,7 +18,7 @@ const resetLabel = (iso?: string) => {
   if (!iso) return ''
   const d = new Date(iso)
   const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-  return ` (${d.getMonth() + 1}/${d.getDate()} ${hm} 리셋)`
+  return ` (resets ${d.getMonth() + 1}/${d.getDate()} ${hm})`
 }
 
 export const register: Register = on => {
@@ -53,8 +53,8 @@ export const register: Register = on => {
 
     return (
       <Box justifyContent="space-between" flexGrow={1}>
-        {cell('구간', five)}
-        {cell('주간', week)}
+        {cell('Session', five)}
+        {cell('Weekly', week)}
       </Box>
     )
   })
